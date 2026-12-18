@@ -1,5 +1,5 @@
 {
-  "tag": "Agents score on 41 live production tasks",
+  "ariaLabel": "Top 10 models by pass@8 on 41 live production tasks",
   "metric": "pass@8",
   "unit": "%",
   "totalModels": 39,

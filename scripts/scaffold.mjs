@@ -67,7 +67,7 @@ const chartJs = c => `/* ${c.n} · ${c.slug} – ${c.name}
     // Placeholder render: headline + raw data, so the preview shows the wiring works.
     root.append(
       h("h3", { class: "peb-chart__title" }, TUNE.title),
-      h("pre", { class: "peb-data", style: "white-space:pre-wrap;color:var(--gray-50)" }, JSON.stringify(data, null, 2))
+      h("p", { class: "peb-chart__meta", style: "margin:12px 0 0;padding:48px 24px;border:1px dashed var(--gray-20);text-align:center" }, "Chart in progress")
     );
   });
 })();

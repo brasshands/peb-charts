@@ -1,0 +1,19 @@
+<!-- PEB charts loader. Runs only on posts that contain a .peb-chart (hero slot or rich-text embeds).
+     Loads shared CSS/runtime once, then each chart's CSS + JS. Embeds themselves are just:
+     <div class="peb-chart" data-chart="<slug>" data-width="medium|wide|full"></div>
+     Pin REF to a tag before launch; @main can be cached by jsDelivr for up to 12h. -->
+<script>
+(function () {
+  var REF = "main";
+  var BASE = "https://cdn.jsdelivr.net/gh/brasshands/peb-charts@" + REF + "/";
+  var els = document.querySelectorAll(".peb-chart[data-chart]");
+  if (!els.length) return;
+  var slugs = [];
+  els.forEach(function (el) { if (el.dataset.chart && slugs.indexOf(el.dataset.chart) < 0) slugs.push(el.dataset.chart); });
+  function css(path) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + path; document.head.appendChild(l); }
+  function js(path, base, cb) { var s = document.createElement("script"); s.src = BASE + path; if (base) s.dataset.base = BASE; if (cb) s.onload = cb; document.body.appendChild(s); }
+  css("shared/tokens.css"); css("shared/base.css");
+  slugs.forEach(function (s) { css("charts/" + s + "/chart.css"); });
+  js("shared/peb.js", true, function () { slugs.forEach(function (s) { js("charts/" + s + "/chart.js"); }); });
+})();
+</script>

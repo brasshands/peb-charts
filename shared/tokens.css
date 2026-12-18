@@ -1,7 +1,8 @@
 /* PEB charts – shared tokens. Source: Figma 8Es9PVZV5p39R4tUuOHznB, collections Colors + Theme.
    Neutrals are solid greys (void flattened on white), never transparency. */
 
-:root {
+/* Scoped to chart roots so nothing collides with the Webflow site's own variables. */
+.peb-chart {
   /* Brand */
   --origin: #F7F8F6;
   --photon: #F7E257;
@@ -86,9 +87,9 @@
   --marker-size: 12px;   /* threshold square, tooltip swatch */
 }
 
-[data-theme="light"] { --theme-background: var(--origin); }
+.peb-chart[data-theme="light"], .peb-chart [data-theme="light"] { --theme-background: var(--origin); }
 
-[data-theme="dark"] {
+.peb-chart[data-theme="dark"], .peb-chart [data-theme="dark"] {
   --theme-background: var(--void);
   --theme-text: var(--origin);
   --theme-text-secondary: rgb(247 248 246 / 0.6);

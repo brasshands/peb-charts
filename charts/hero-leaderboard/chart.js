@@ -24,8 +24,8 @@
       return c.includes("--model-other") && data.otherColor ? `var(${data.otherColor})` : c;
     }));
 
-    const tagId = "peb-hero-tag";
-    const list = h("ol", { class: "peb-hero__list", "aria-labelledby": tagId },
+    // Eyebrow is NOT part of the chart: it comes from the CMS "Hero Chart Label" field above the embed.
+    const list = h("ol", { class: "peb-hero__list", "aria-label": data.ariaLabel || `Top ${rows.length} models by ${data.metric}` },
       rows.map((r, i) => {
         const logo = h("img", { class: "peb-hero__logo", src: base + TUNE.logoPath + r.provider + ".svg", alt: "", "aria-hidden": "true",
           onerror: e => { e.target.style.visibility = "hidden"; } });
@@ -58,7 +58,7 @@
       card.append(btn);
     }
 
-    root.append(h("p", { class: "peb-hero__tag", id: tagId }, data.tag), card);
+    root.append(card);
 
     // Grow bars once on scroll-in (instantly if reduced motion or no IntersectionObserver)
     if (!TUNE.animate || reducedMotion || !("IntersectionObserver" in window)) {
