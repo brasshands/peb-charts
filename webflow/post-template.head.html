@@ -26,15 +26,23 @@ fs-toc
    .w-condition-invisible, so the flag only counts without it. Same flag + :has() pattern as the nav's Dark Top. */
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) { overflow-x: clip; isolation: isolate; }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .img_blog_bg { display: none; }
-/* The band: dark (+ optional Hero Background via --post-hero-bg), full viewport width, ending at the bottom of the hero chart card */
+/* The band: void, full viewport width, ending at the bottom of the hero chart card. The CMS Hero Background image
+   (.post_hero_bg, inside .post_hero_chart, bottom-anchored) sits on top of it. */
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_chart { position: relative; }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_chart::before {
   content: ""; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 100vw; height: 300vh; transform: translateX(-50%);
-  background: var(--post-hero-bg, none) 50% 100% / cover no-repeat, var(--swatch--dark); pointer-events: none;
+  background: var(--swatch--dark); pointer-events: none;
 }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) :is(.post_head, .post_meta) { --_theme---text: var(--swatch--light); color: var(--_theme---text); }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .label_vertical { color: var(--swatch--light); }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .blog_ruler { filter: invert(1); }
+.s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_bg { display: block; }
+/* Title: the rich-text title (.post_title.is-rt, CMS "Title") replaces the plain h1 (Name). <em> = small first line, <strong> = photon. */
+.s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_title:not(.is-rt) { display: none; }
+.s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_title.is-rt { display: block; }
+.post_title.is-rt :is(h1, h2, p) { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; text-wrap: balance; }
+.post_title.is-rt :is(em, i) { display: block; font-style: normal; font-size: 0.45em; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 0.2em; }
+.post_title.is-rt strong { font-weight: inherit; color: var(--_colors---photon); }
 /* Nav: keep Dark Top's spacing, but light ink at the top of the page */
 body:has(.post_dark_flag:not(.w-condition-invisible)) .navbar_wrap:has(.nav_darktop_flag):not(.is-scrolled) {
   --_colors---origin: var(--swatch--light); --_colors---origin-faded: #f7f8f633; --_colors---origin-faint: #f7f8f633;
