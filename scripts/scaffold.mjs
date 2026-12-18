@@ -26,7 +26,7 @@ const indexHtml = c => `<!doctype html>
 <link rel="stylesheet" href="../../shared/tokens.css">
 <link rel="stylesheet" href="../../shared/base.css">
 <link rel="stylesheet" href="chart.css">
-<style>body{margin:0;padding:80px 0;background:#fff} .frame{max-width:1520px;margin:auto;padding:0 80px;box-sizing:border-box}</style>
+<style>body{margin:0;padding:80px 0;background:#fff} .frame{max-width:1520px;margin:auto;padding:0 80px;box-sizing:border-box} @media(max-width:767px){body{padding:24px 0}.frame{padding:0 16px}}</style>
 </head>
 <body>
 <!-- Preview only. Figma: ${c.figma ?? "n/a"} · width: ${c.width} -->

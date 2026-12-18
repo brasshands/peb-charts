@@ -1,13 +1,70 @@
-/* 00 · hero-leaderboard – Hero pass@8 top 10
-   Scope every rule under .peb-chart[data-chart="hero-leaderboard"]. Tokens only, no raw hexes, no alpha neutrals. */
+/* 00 · hero-leaderboard – Hero pass@8 top 10. Figma 1419:123 (card 1419:127), medium 899. */
 
 /* ===== GLOBAL ===== */
-.peb-chart[data-chart="hero-leaderboard"] {}
+.peb-chart[data-chart="hero-leaderboard"] { background: none; }
+
+.peb-hero__tag { display: inline-block; margin: 0; padding: 2px 6px; background: var(--origin); color: var(--void);
+  font: var(--t-meta); text-transform: uppercase; }
+
+.peb-hero__card { position: relative; overflow: hidden; background: var(--void); border: 1px solid var(--gray-20);
+  padding: 27px 0 26px; color: var(--origin); }
+
+.peb-hero__list { list-style: none; margin: 0; padding: 0; }
+
+.peb-hero__row { position: relative; display: grid; align-items: center; height: 46px; margin-inline: 40px;
+  grid-template-columns: 36px 20px 16px 128px 1fr 80px;
+  grid-template-areas: "rank logo . name bar value"; }
+.peb-hero__row + .peb-hero__row::before { content: ""; position: absolute; left: 0; right: -19px; top: -0.5px;
+  border-top: 1px solid var(--dark-20); }
+.peb-hero__row.is-hidden { display: none; }
+
+/* Winner: full-bleed highlight + 4px edge in the model color */
+.peb-hero__row.is-winner { margin-inline: 0; padding-inline: 40px; background: var(--dark-08); grid-template-columns: 36px 20px 16px 128px 1fr 80px; }
+.peb-hero__row.is-winner::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--bar); }
+.peb-hero__row.is-winner + .peb-hero__row::before { display: none; }
+
+.peb-hero__rank { grid-area: rank; font: var(--t-meta); color: var(--dark-40); font-variant-numeric: tabular-nums; }
+.peb-hero__logo { grid-area: logo; width: 20px; height: 20px; object-fit: contain; display: block; }
+.peb-hero__name { grid-area: name; font: 500 16px/1.2 var(--font-sans); color: var(--dark-80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.peb-hero__value { grid-area: value; font: var(--t-meta); color: var(--dark-60); text-align: right; font-variant-numeric: tabular-nums; }
+.peb-hero__row.is-winner :is(.peb-hero__rank, .peb-hero__name, .peb-hero__value) { color: var(--white); }
+
+/* Bar: 10px in the model color, 1px x 20px tick at its end */
+.peb-hero__bar { grid-area: bar; position: relative; height: 10px; }
+.peb-hero__fill { position: absolute; left: 0; top: 0; height: 10px; width: var(--w); background: var(--bar);
+  transition: width var(--dur, 900ms) cubic-bezier(.2,.7,.2,1) var(--delay, 0ms); }
+.peb-hero__fill::after { content: ""; position: absolute; right: -0.5px; top: -5px; width: 1px; height: 20px; background: var(--white); }
+.peb-hero__card:not(.is-in) .peb-hero__fill { width: 0; }
+
+/* Bottom fade over the lower half (teases the full list) */
+.peb-hero__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--void)); opacity: .7; }
+.peb-hero__card.is-expanded .peb-hero__fade { display: none; }
+
+.peb-hero__more { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1;
+  font: var(--t-label); text-transform: uppercase; padding: 8px 14px; cursor: pointer;
+  background: var(--void); color: var(--origin); border: 1px solid var(--dark-20); }
+.peb-hero__more:hover { border-color: var(--origin); }
+.peb-hero__more:focus-visible { outline: 2px solid var(--vector-vivid); outline-offset: 2px; }
+.peb-hero__card.is-expanded .peb-hero__more { position: static; transform: none; display: block; margin: 16px auto 0; }
 
 /* ===== TABLET (<=991px) ===== */
 @media (max-width: 991px) {
+  .peb-hero__row { margin-inline: 24px; grid-template-columns: 32px 20px 12px 120px 1fr 64px; }
+  .peb-hero__row.is-winner { padding-inline: 24px; grid-template-columns: 32px 20px 12px 120px 1fr 64px; }
 }
 
 /* ===== PHONE (<=767px) ===== */
 @media (max-width: 767px) {
+  .peb-hero__tag { font-size: 13px; }
+  .peb-hero__card { padding: 12px 0; }
+  .peb-hero__row, .peb-hero__row.is-winner {
+    height: auto; padding-block: 12px; row-gap: 8px;
+    grid-template-columns: 28px 20px 10px 1fr 56px;
+    grid-template-areas: "rank logo . name value" ". bar bar bar bar"; }
+  .peb-hero__row { margin-inline: 16px; }
+  .peb-hero__row.is-winner { padding-inline: 16px; }
+  .peb-hero__row + .peb-hero__row::before { right: 0; }
+  .peb-hero__rank, .peb-hero__value { font-size: 14px; }
+  .peb-hero__name { font-size: 15px; }
 }

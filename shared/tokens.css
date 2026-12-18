@@ -29,6 +29,13 @@
   --gray-40: #9C9C9C; /* meta, source, axis numbers, ARC-PEB codes */
   --gray-50: #838383; /* secondary text, descriptions, row numbers */
 
+  /* Dark-card neutrals: origin flattened on void (solid, never alpha) */
+  --dark-08: #1B1B1B; /* row highlight (white 8%) */
+  --dark-20: #373837; /* dividers (Theme Dark border) */
+  --dark-40: #676867; /* muted numbers */
+  --dark-60: #979897; /* secondary text (Theme Dark text-secondary) */
+  --dark-80: #C7C8C7; /* body text on dark */
+
   /* Semantic (OPEN: handoff §3 / §9.5 – raw hexes until tokens are decided) */
   --sem-pass: #5AC946;
   --sem-fail: #F63417;
