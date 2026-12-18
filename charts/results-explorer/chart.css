@@ -1,0 +1,13 @@
+/* 06 · results-explorer – Results table, 39 agents
+   Scope every rule under .peb-chart[data-chart="results-explorer"]. Tokens only, no raw hexes, no alpha neutrals. */
+
+/* ===== GLOBAL ===== */
+.peb-chart[data-chart="results-explorer"] {}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+}

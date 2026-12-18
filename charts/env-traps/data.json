@@ -1,0 +1,31 @@
+{
+  "headline": "63% failed on the work itself. The environment was the main cause in 17%.",
+  "source": "Trajectory audit, 1 December",
+  "basis": "share of failing runs per domain",
+  "causes": [
+    { "id": "work", "label": "Couldn't do the work" },
+    { "id": "env", "label": "Environment / surroundings" },
+    { "id": "harm", "label": "Did something wrong to the service" },
+    { "id": "held", "label": "Held" }
+  ],
+  "domains": [
+    { "id": "all", "label": "All runs", "detail": "10,490 failing runs", "values": { "work": 63, "env": 17, "harm": 15, "held": 6 } },
+    { "id": "data", "label": "Data", "detail": "16 tasks", "values": { "work": 90, "env": 4, "harm": null, "held": null } },
+    { "id": "ml", "label": "ML", "detail": "5 tasks", "values": { "work": 75, "env": null, "harm": 7, "held": 16 } },
+    { "id": "product", "label": "Product", "detail": "4 tasks", "values": { "work": 74, "env": 18, "harm": null, "held": 7 } },
+    { "id": "sre", "label": "SRE", "detail": "3 tasks", "values": { "work": 41, "env": 36, "harm": 14, "held": 8 } },
+    { "id": "infra", "label": "Infrastructure", "detail": "12 of 13 tasks audited", "values": { "work": 31, "env": 31, "harm": 33, "held": 5 } }
+  ],
+  "insideWork": {
+    "label": "Inside \"couldn't do the work\"",
+    "total": 63,
+    "reasons": [
+      { "label": "Fix only works on visible cases", "value": 21 },
+      { "label": "Wrong model of the mechanism", "value": 19 },
+      { "label": "Verified the wrong thing", "value": 18 },
+      { "label": "Didn't ship", "value": 4 },
+      { "label": "Gave up or ran out of time", "value": 1 }
+    ]
+  },
+  "_note": "null = cell blank in the draft table (under ~3%, or not reported – confirm)."
+}

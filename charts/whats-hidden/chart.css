@@ -1,0 +1,13 @@
+/* 01 · whats-hidden – Agent sees vs hidden state
+   Scope every rule under .peb-chart[data-chart="whats-hidden"]. Tokens only, no raw hexes, no alpha neutrals. */
+
+/* ===== GLOBAL ===== */
+.peb-chart[data-chart="whats-hidden"] {}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+}

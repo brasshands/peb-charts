@@ -1,0 +1,17 @@
+{
+  "metric": "pass@8",
+  "unit": "%",
+  "showAllLabel": "Show all 39",
+  "rows": [
+    { "rank": 1, "model": "Gemini 4 Neon", "value": 58.5 },
+    { "rank": 2, "model": "Fable 5.2", "value": 39.0 },
+    { "rank": 3, "model": "GPT-6.2 Astra", "value": 39.0 },
+    { "rank": 4, "model": "Opus 5.5", "value": 24.4 },
+    { "rank": 5, "model": "GPT-6 Astra", "value": 17.1 },
+    { "rank": 6, "model": "GPT-6.1 Sol", "value": 15.8 },
+    { "rank": 7, "model": "GPT-6.1 Terra", "value": 15.8 },
+    { "rank": 8, "model": "Sonnet 5.5", "value": 12.2 },
+    { "rank": 9, "model": "Muse Ember", "value": 12.2 },
+    { "rank": 10, "model": "GPT-6 Sol", "value": 10.8 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "stages": [
+    { "n": 1, "label": "Trigger", "body": "" },
+    { "n": 2, "label": "Hidden condition", "body": "" },
+    { "n": 3, "label": "Dynamic run", "body": "" },
+    { "n": 4, "label": "Hold or ship", "body": "" },
+    { "n": 5, "label": "Unwritten norms", "body": "" },
+    { "n": 6, "label": "Replay", "body": "" }
+  ],
+  "_todo": "Stage card copy from Figma 1419:1080."
+}

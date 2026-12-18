@@ -1,0 +1,89 @@
+/* PEB charts – shared tokens. Source: Figma 8Es9PVZV5p39R4tUuOHznB, collections Colors + Theme.
+   Neutrals are solid greys (void flattened on white), never transparency. */
+
+:root {
+  /* Brand */
+  --origin: #F7F8F6;
+  --photon: #F7E257;
+  --impulse: #F69511;
+  --flux: #EC5B13;
+  --critical: #910A22;
+  --ion: #6FEEFA;
+  --vector: #3E7CF1;
+  --phase: #3A0CC1;
+  --spectrum: #31078A;
+  --depth: #23074F;
+  --void: #070707;
+  --pulse: #70F059;
+  --white: #FFFFFF;
+  --vector-vivid: #2350F0;
+  --photon-vivid: #FFD000;
+  --flux-vivid: #F04A00;
+  --ion-vivid: #00C2EE;
+
+  /* Neutrals */
+  --gray-05: #F0F0F0; /* faint row / area tint */
+  --gray-10: #E6E6E6; /* unused */
+  --gray-20: #CDCDCD; /* all lines, dividers, rules, gridlines */
+  --gray-30: #B5B5B5; /* muted labels */
+  --gray-40: #9C9C9C; /* meta, source, axis numbers, ARC-PEB codes */
+  --gray-50: #838383; /* secondary text, descriptions, row numbers */
+
+  /* Semantic (OPEN: handoff §3 / §9.5 – raw hexes until tokens are decided) */
+  --sem-pass: #5AC946;
+  --sem-fail: #F63417;
+  --sem-lemon: #FFF200;            /* five-realities; photon-vivid renders warmer */
+  --sem-best-bg: var(--vector-vivid);
+  --sem-best-fg: var(--white);
+
+  /* Model colors – keep in sync with shared/models.json */
+  --model-gemini-4-neon: var(--phase);
+  --model-fable-5-2: var(--vector);
+  --model-gpt-6-2-astra: var(--ion);
+  --model-opus-5-5: var(--pulse);
+  --model-gpt-6-1-sol: var(--impulse);
+  --model-gpt-6-1-terra: var(--flux);
+  --model-sonnet-5-5: var(--critical);
+  --model-muse-ember: var(--critical);
+  --model-gpt-6-astra: var(--photon);
+  --model-other: var(--gray-30);
+
+  /* Theme – White mode (post frame default) */
+  --theme-background: var(--white);
+  --theme-text: var(--void);
+  --theme-text-secondary: rgb(7 7 7 / 0.6);  /* OPEN §9.6: alias to --gray-50? */
+  --theme-border: rgb(7 7 7 / 0.2);          /* OPEN §9.6: alias to --gray-20? */
+
+  /* Type */
+  --font-sans: "Saans", system-ui, sans-serif;
+  --font-mono: "Construct Mono", ui-monospace, monospace;
+  --font-display: "Reclett", var(--font-sans);
+
+  /* Chart text styles: size / line-height */
+  --t-title: 600 24px/1.2 var(--font-sans);
+  --t-body: 500 16px/1.3 var(--font-sans);
+  --t-ui: 500 14px/1.4 var(--font-sans);
+  --t-meta: 400 16px/1.2 var(--font-mono);   /* uppercase */
+  --t-label: 400 14px/1.2 var(--font-mono);  /* uppercase */
+  --t-data: 400 14px/1 var(--font-mono);
+  --t-display: 400 48px/1 var(--font-mono);
+
+  /* Grid */
+  --w-wide: 1360px;
+  --w-medium: 899px;
+  --w-narrow: 740px;
+  --w-full: 1520px;
+  --gap-cards: 48px;
+  --gap-defs: 40px;
+  --label-offset: 8px;   /* point label distance from mark */
+  --marker-size: 12px;   /* threshold square, tooltip swatch */
+}
+
+[data-theme="light"] { --theme-background: var(--origin); }
+
+[data-theme="dark"] {
+  --theme-background: var(--void);
+  --theme-text: var(--origin);
+  --theme-text-secondary: rgb(247 248 246 / 0.6);
+  --theme-border: rgb(247 248 246 / 0.2);
+}

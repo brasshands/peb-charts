@@ -1,0 +1,14 @@
+/* Site-wide custom code (or the post template's embed). Three widths inside the 1360 container. */
+.post_rich-text { max-width: 1360px; margin-inline: auto; }
+.post_rich-text > h2, .post_rich-text > h3,
+.post_rich-text > blockquote, .post_rich-text > hr { max-width: 899px; margin-inline: auto; }
+.post_rich-text > p, .post_rich-text > ul, .post_rich-text > ol { max-width: 740px; margin-inline: auto; }
+.post_rich-text > .w-embed { max-width: 1360px; margin-inline: auto; }
+.post_rich-text ul { padding-left: 16px; }
+.post_rich-text li + li { margin-top: 16px; }
+
+/* Full-bleed embeds (five-realities, video) break out of the 1360 to 1520 */
+.post_rich-text > .w-embed:has(.peb-chart[data-width="full"]) { max-width: 1520px; margin-inline: calc((1360px - 1520px) / 2); }
+@media (max-width: 1519px) {
+  .post_rich-text > .w-embed:has(.peb-chart[data-width="full"]) { margin-inline: 0; max-width: none; }
+}

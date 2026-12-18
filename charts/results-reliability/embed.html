@@ -1,0 +1,9 @@
+<!-- 06b · results-reliability – paste into a Webflow Embed inside .post_rich-text -->
+<div class="peb-chart" data-chart="results-reliability" data-width="wide"></div>
+<script>
+(function(){var b="https://cdn.jsdelivr.net/gh/brasshands/peb-charts@main/",d=document;
+function css(id,h){if(d.getElementById(id))return;var l=d.createElement("link");l.id=id;l.rel="stylesheet";l.href=b+h;d.head.appendChild(l)}
+function js(id,h,cb){var s=d.getElementById(id);if(s){s.dataset.ready?cb&&cb():s.addEventListener("load",cb);return}s=d.createElement("script");s.id=id;s.src=b+h;s.dataset.base=b;s.onload=function(){s.dataset.ready=1;cb&&cb()};d.head.appendChild(s)}
+css("peb-tokens","shared/tokens.css");css("peb-base","shared/base.css");css("peb-results-reliability","charts/results-reliability/chart.css");
+js("peb-runtime","shared/peb.js",function(){js("peb-js-results-reliability","charts/results-reliability/chart.js")});})();
+</script>

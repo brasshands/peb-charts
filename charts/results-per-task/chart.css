@@ -1,0 +1,13 @@
+/* 06c · results-per-task – Heatmap tasks × models
+   Scope every rule under .peb-chart[data-chart="results-per-task"]. Tokens only, no raw hexes, no alpha neutrals. */
+
+/* ===== GLOBAL ===== */
+.peb-chart[data-chart="results-per-task"] {}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+}

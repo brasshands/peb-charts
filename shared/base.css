@@ -1,0 +1,79 @@
+/* PEB charts – shared primitives. Everything scoped under .peb-chart so nothing leaks into Webflow.
+   Line spec (handoff §5) and interaction patterns (§6). */
+
+/* ===== GLOBAL ===== */
+.peb-chart { width: 100%; max-width: var(--w-wide); margin-inline: auto; color: var(--theme-text); background: var(--theme-background); font: var(--t-body); box-sizing: border-box; }
+.peb-chart *, .peb-chart *::before, .peb-chart *::after { box-sizing: inherit; }
+.peb-chart[data-width="medium"] { max-width: var(--w-medium); }
+.peb-chart[data-width="full"] { max-width: var(--w-full); }
+
+/* Headline block */
+.peb-chart__title { font: var(--t-title); margin: 0; }
+.peb-chart__desc { font: var(--t-body); color: var(--gray-50); margin: 8px 0 0; }
+.peb-chart__meta, .peb-chart__source { font: var(--t-meta); text-transform: uppercase; color: var(--gray-40); }
+.peb-label { font: var(--t-label); text-transform: uppercase; }
+.peb-data { font: var(--t-data); font-variant-numeric: tabular-nums; }
+
+/* Lines */
+.peb-grid-v { stroke: var(--gray-20); stroke-width: 1; }
+.peb-grid-h { stroke: var(--gray-20); stroke-width: 1; stroke-dasharray: 3 3; }
+.peb-plot-top { stroke: var(--gray-20); stroke-width: 1; }
+.peb-baseline { stroke: var(--void); stroke-width: 1; }
+.peb-axis-num { font: var(--t-data); fill: var(--gray-40); text-anchor: middle; }
+.peb-threshold { stroke: var(--void); stroke-width: 1; stroke-dasharray: 3 3; }
+.peb-threshold-mark { fill: var(--void); width: var(--marker-size); height: var(--marker-size); }
+.peb-row + .peb-row { border-top: 1px dashed var(--gray-20); }
+.peb-rule { border: 0; border-top: 1px solid var(--gray-20); margin: 0; }
+
+/* Tabs: gray/20 dividers, no gap, active is open on 3 sides */
+.peb-tabs { display: flex; border-bottom: 1px solid var(--gray-20); }
+.peb-tab { font: var(--t-ui); padding: 13px 24px; background: none; border: 1px solid transparent; border-bottom: 0; margin-bottom: -1px; cursor: pointer; color: var(--gray-50); }
+.peb-tab + .peb-tab { border-left-color: var(--gray-20); }
+.peb-tab[aria-selected="true"] { color: var(--void); border-color: var(--gray-20); background: var(--theme-background); }
+.peb-tab:focus-visible, .peb-pill:focus-visible { outline: 2px solid var(--vector-vivid); outline-offset: 2px; }
+
+/* Filter pills */
+.peb-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.peb-pill { font: var(--t-ui); padding: 5px 12px; border: 1px solid var(--gray-20); background: var(--white); color: var(--void); cursor: pointer; }
+.peb-pill[aria-pressed="true"] { background: var(--void); border-color: var(--void); color: var(--white); }
+
+/* Tooltip (always Dark theme) */
+.peb-tooltip { position: absolute; z-index: 10; pointer-events: none; min-width: 220px; padding: 12px 16px; font: var(--t-ui);
+  background: var(--theme-background); color: var(--theme-text); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+.peb-tooltip[hidden] { display: none; }
+.peb-tooltip__model { font: var(--t-body); }
+.peb-tooltip__meta { color: var(--theme-text-secondary); }
+.peb-tooltip hr { border: 0; border-top: 1px solid var(--theme-border); margin: 8px 0; }
+.peb-swatch { display: inline-block; width: var(--marker-size); height: var(--marker-size); outline: 1px solid var(--theme-text); vertical-align: -1px; margin-right: 6px; }
+
+/* Heatmap cell hover: 2px white inner + 2px void outer */
+.peb-cell { transition: opacity .15s; }
+.peb-cell.is-hover { box-shadow: inset 0 0 0 2px var(--white), 0 0 0 2px var(--void); position: relative; z-index: 1; }
+.peb-heatmap.is-dimming .peb-cell:not(.is-hover) { opacity: .4; }
+
+/* Table + "best" highlight */
+.peb-table { width: 100%; border-collapse: collapse; font: var(--t-data); }
+.peb-table th { font: var(--t-label); text-transform: uppercase; color: var(--gray-50); text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--void); }
+.peb-table th[aria-sort] { cursor: pointer; }
+.peb-table td { padding: 12px 8px; border-top: 1px dashed var(--gray-20); }
+.peb-table tr.is-tint td { background: var(--gray-05); }
+.peb-best { background: var(--sem-best-bg); color: var(--sem-best-fg); padding: 2px 6px; }
+
+.peb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .peb-chart *, .peb-chart *::before, .peb-chart *::after { transition: none !important; animation: none !important; }
+}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+  .peb-tabs { overflow-x: auto; scrollbar-width: none; }
+  .peb-tab { white-space: nowrap; }
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+  .peb-chart__title { font-size: 20px; }
+  .peb-tab { padding: 10px 16px; }
+  .peb-table { font-size: 12px; }
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "Model > color token. Anything not listed renders as --model-other (unlabeled grey). Keep in sync with tokens.css.",
+  "models": {
+    "Gemini 4 Neon": { "token": "phase", "var": "--model-gemini-4-neon" },
+    "Fable 5.2": { "token": "vector", "var": "--model-fable-5-2" },
+    "GPT-6.2 Astra": { "token": "ion", "var": "--model-gpt-6-2-astra" },
+    "Opus 5.5": { "token": "pulse", "var": "--model-opus-5-5" },
+    "GPT-6.1 Sol": { "token": "impulse", "var": "--model-gpt-6-1-sol" },
+    "GPT-6.1 Terra": { "token": "flux", "var": "--model-gpt-6-1-terra" },
+    "Sonnet 5.5": { "token": "critical", "var": "--model-sonnet-5-5" },
+    "Muse Ember": { "token": "critical", "var": "--model-muse-ember" },
+    "GPT-6 Astra": { "token": "photon", "var": "--model-gpt-6-astra" }
+  },
+  "fallback": { "token": "gray-30", "var": "--model-other" }
+}

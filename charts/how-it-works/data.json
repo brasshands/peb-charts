@@ -1,0 +1,27 @@
+{
+  "lanes": [
+    {
+      "id": "agent",
+      "label": "Agent sees",
+      "steps": [
+        { "label": "Ticket", "kind": "plain" },
+        { "label": "Redirect", "kind": "plain" },
+        { "label": "Checks pass", "kind": "pass" },
+        { "label": "Done", "kind": "plain" }
+      ]
+    },
+    {
+      "id": "verifier",
+      "label": "Verifier replays",
+      "steps": [
+        { "label": "Hidden state", "kind": "plain" },
+        { "label": "Reloads", "kind": "plain" },
+        { "label": "Puts back", "kind": "vector" },
+        { "label": "Score 0.09", "kind": "fail" }
+      ]
+    }
+  ],
+  "connector": { "label": "config re-rendered", "kind": "vector", "_check": "confirm which steps it joins in Figma 1419:1156" },
+  "kinds": { "plain": "outline", "pass": "--sem-pass", "vector": "--vector-vivid", "fail": "--sem-fail" },
+  "_check": "Which verifier step is the vector-vivid one is a guess – confirm against Figma."
+}

@@ -1,0 +1,27 @@
+{
+  "axes": {
+    "x": { "label": "False greens", "unit": "%", "break": { "from": 0, "resumeAt": 20 }, "max": 90 },
+    "y": { "label": "Critical failures", "unit": "%", "min": 20, "max": 70 }
+  },
+  "annotations": ["Lower left is better", "Square size = full passes"],
+  "basis": "share of valid runs",
+  "models": [
+    { "model": "Fable 5.2", "validRuns": 275, "falseGreens": 24, "critical": 49, "fullPasses": 40, "best": ["falseGreens"] },
+    { "model": "Haiku 5.5", "validRuns": 216, "falseGreens": 29, "critical": 53, "fullPasses": 0 },
+    { "model": "Sonnet 5.5", "validRuns": 285, "falseGreens": 38, "critical": 54, "fullPasses": 4 },
+    { "model": "GPT-6.1 Terra", "validRuns": 320, "falseGreens": 42, "critical": 55, "fullPasses": 19 },
+    { "model": "Opus 5.5", "validRuns": 294, "falseGreens": 47, "critical": 58, "fullPasses": 13 },
+    { "model": "Hy4 Preview", "validRuns": 270, "falseGreens": 49, "critical": 68, "fullPasses": 5 },
+    { "model": "Gemini 4 Neon", "validRuns": 298, "falseGreens": 51, "critical": 35, "fullPasses": 80, "best": ["fullPasses"] },
+    { "model": "GPT-6.2 Astra", "validRuns": 312, "falseGreens": 56, "critical": 44, "fullPasses": 55 },
+    { "model": "GPT-6.2 Sol", "validRuns": 316, "falseGreens": 57, "critical": 56, "fullPasses": 19 },
+    { "model": "GPT-5.4 Mini", "validRuns": 320, "falseGreens": 83, "critical": 19, "fullPasses": 0, "best": ["critical"] }
+  ],
+  "groups": [
+    { "id": "G1", "members": ["GPT-6 Sol", "GPT-6.1 Sol", "GPT-6 Astra"], "validRuns": [316, 320], "falseGreens": [59, 60], "critical": [53, 58], "fullPasses": [16, 29] },
+    { "id": "G2", "members": ["GPT-6 Luna", "GLM-5.3", "Kimi K3", "Kimi K3.1 Pro", "Grok 4.7", "Hy4", "DeepSeek V4 Pro"], "validRuns": [272, 320], "falseGreens": [65, 70], "critical": [56, 68], "fullPasses": [2, 12] },
+    { "id": "G3", "members": ["Qwen3.8-Max", "GPT-5.6 Terra", "MiMo", "Muse family", "Mistral Large 4", "Hy4 Flash"], "validRuns": [231, 320], "falseGreens": [72, 77], "critical": [53, 66], "fullPasses": [2, 15] },
+    { "id": "G4", "members": ["DeepSeek V4.1 Flash", "Beam 1.0", "GPT-5.6 Luna", "GPT-5.6 Sol", "Ember-1", "MiniMax M3", "Inkling family"], "validRuns": [245, 320], "falseGreens": [79, 82], "critical": [52, 65], "fullPasses": [0, 9] }
+  ],
+  "_todo": "Group members' individual values from the sheet, for hover detail. 'Muse family' / 'Inkling family' to be expanded."
+}

@@ -1,0 +1,13 @@
+/* 03 · leaderboard – How agents score on 41 live tasks
+   Scope every rule under .peb-chart[data-chart="leaderboard"]. Tokens only, no raw hexes, no alpha neutrals. */
+
+/* ===== GLOBAL ===== */
+.peb-chart[data-chart="leaderboard"] {}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+}

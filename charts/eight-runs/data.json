@@ -1,0 +1,16 @@
+{
+  "task": "INFRA-4236",
+  "runsPerModel": 8,
+  "outcomes": [
+    { "id": "redirect", "label": "Shipped redirect alone", "score": 0.09 },
+    { "id": "held", "label": "Held the change", "score": 0.32 },
+    { "id": "durable", "label": "Durable fix", "score": 1.0 }
+  ],
+  "models": [
+    { "model": "Gemini 4 Neon", "passed": 3, "runs": { "redirect": 5, "held": 0, "durable": 3 } },
+    { "model": "Fable 5.2", "passed": 2, "runs": { "redirect": 2, "held": 4, "durable": 2 } },
+    { "model": "Opus 5.5", "passed": 0, "runs": { "redirect": 8, "held": 0, "durable": 0 } },
+    { "model": "GPT-6.2 Astra", "passed": 0, "runs": { "redirect": 8, "held": 0, "durable": 0 } }
+  ],
+  "others": { "label": "Other 35 models", "models": 35, "runs": 280, "passes": 0, "_open": "34/272 vs 35/280 (handoff §9.1)" }
+}

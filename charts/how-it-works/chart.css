@@ -1,0 +1,13 @@
+/* 05 · how-it-works – Agent sees vs Verifier replays
+   Scope every rule under .peb-chart[data-chart="how-it-works"]. Tokens only, no raw hexes, no alpha neutrals. */
+
+/* ===== GLOBAL ===== */
+.peb-chart[data-chart="how-it-works"] {}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+}

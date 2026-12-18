@@ -1,0 +1,13 @@
+/* 02 · eight-runs – INFRA-4236: 8 runs per model
+   Scope every rule under .peb-chart[data-chart="eight-runs"]. Tokens only, no raw hexes, no alpha neutrals. */
+
+/* ===== GLOBAL ===== */
+.peb-chart[data-chart="eight-runs"] {}
+
+/* ===== TABLET (<=991px) ===== */
+@media (max-width: 991px) {
+}
+
+/* ===== PHONE (<=767px) ===== */
+@media (max-width: 767px) {
+}
