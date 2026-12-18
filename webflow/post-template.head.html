@@ -23,7 +23,7 @@ fs-toc
 }
 
 /* Hero chart fills the same 8-column slot as the summary box (overrides the chart's own 899 medium cap) */
-.post_hero_chart .peb-chart { max-width: none; }
+.post_hero_chart .peb-chart[data-width] { max-width: none; }
 
 /* DARK HERO (CMS switch "Dark Hero" shows .post_dark_flag). Conditional visibility leaves hidden elements in the DOM with
    .w-condition-invisible, so the flag only counts without it. Same flag + :has() pattern as the nav's Dark Top. */
