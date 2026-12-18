@@ -30,13 +30,15 @@ fs-toc
    (.post_hero_bg, inside .post_hero_chart, bottom-anchored) sits on top of it. */
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_chart { position: relative; }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_chart::before {
-  content: ""; position: absolute; z-index: -1; bottom: 0; left: 50%; width: 100vw; height: 300vh; transform: translateX(-50%);
+  content: ""; position: absolute; z-index: -2; bottom: 0; left: 50%; width: 100vw; height: 300vh; transform: translateX(-50%);
   background: var(--swatch--dark); pointer-events: none;
 }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) :is(.post_head, .post_meta) { --_theme---text: var(--swatch--light); color: var(--_theme---text); }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .label_vertical { color: var(--swatch--light); }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .blog_ruler { filter: invert(1); }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_bg { display: block; }
+/* Hero Background is a grid item spanning rows 1-3 (styles on .post_hero_bg); size containment stops its own height from growing the rows */
+.post_hero_bg { contain: size; }
 /* Title: the rich-text title (.post_title.is-rt, CMS "Title") replaces the plain h1 (Name). <em> = small first line, <strong> = photon. */
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_title:not(.is-rt) { display: none; }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_title.is-rt { display: block; }
