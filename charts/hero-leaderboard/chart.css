@@ -22,7 +22,8 @@
 .peb-hero__row.is-winner + .peb-hero__row::before { display: none; }
 
 .peb-hero__rank { grid-area: rank; font: var(--t-meta); color: var(--dark-40); font-variant-numeric: tabular-nums; }
-.peb-hero__logo { grid-area: logo; width: 20px; height: 20px; object-fit: contain; display: block; }
+.peb-hero__logo { grid-area: logo; width: 20px; height: 20px; object-fit: contain; display: block; opacity: .6; } /* logo files are white; Figma: #9E9E9E = white 60% on void */
+.peb-hero__row.is-winner .peb-hero__logo { opacity: 1; }
 .peb-hero__name { grid-area: name; font: 500 16px/1.2 var(--font-sans); color: var(--dark-80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .peb-hero__value { grid-area: value; font: var(--t-meta); color: var(--dark-60); text-align: right; font-variant-numeric: tabular-nums; }
 .peb-hero__row.is-winner :is(.peb-hero__rank, .peb-hero__name, .peb-hero__value) { color: var(--white); }
