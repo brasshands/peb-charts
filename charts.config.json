@@ -7,120 +7,328 @@
     "postBody": "1419:245",
     "original_doNotEdit": "1202:6421"
   },
-  "widths": { "medium": 899, "wide": 1360, "full": 1520 },
+  "widths": {
+    "medium": 899,
+    "wide": 1360,
+    "full": 1520
+  },
   "charts": [
     {
-      "n": "00", "slug": "hero-leaderboard", "name": "Hero pass@8 top 10",
-      "figma": null, "figmaParent": "post_hero (outside post_body)",
-      "width": "medium", "owner": "BH", "status": "layout-done",
-      "interactions": ["show-all-39 toggle"],
-      "data": { "source": "handoff §8 leaderboard top 10", "complete": false, "missing": "rows 11-39 for 'Show all 39'" },
-      "todo": ["Model names still Inter (SWAP layers)", "Get node ID from post_hero"]
+      "n": "00",
+      "slug": "hero-leaderboard",
+      "name": "Hero pass@8 top 10",
+      "figma": null,
+      "figmaParent": "post_hero (outside post_body)",
+      "width": "medium",
+      "owner": "BH",
+      "status": "layout-done",
+      "interactions": [
+        "show-all-39 toggle"
+      ],
+      "data": {
+        "source": "handoff §8 leaderboard top 10",
+        "complete": false,
+        "missing": "rows 11-39 for 'Show all 39'"
+      },
+      "todo": [
+        "Model names still Inter (SWAP layers)",
+        "Get node ID from post_hero"
+      ]
     },
     {
-      "n": "01", "slug": "whats-hidden", "name": "Agent sees vs hidden state",
-      "figma": "1419:352", "width": "wide", "owner": "BH", "status": "layout-done",
-      "layout": { "columns": [421, 422, 421], "gap": 48 },
+      "n": "01",
+      "slug": "whats-hidden",
+      "name": "Agent sees vs hidden state",
+      "figma": "1419:352",
+      "width": "wide",
+      "owner": "BH",
+      "status": "built",
+      "layout": {
+        "columns": [
+          421,
+          422,
+          421
+        ],
+        "gap": 48
+      },
       "interactions": [],
-      "data": { "source": "Figma copy", "complete": false, "missing": "card copy (pull via get_design_context)" },
-      "todo": ["Colors not normalized yet"]
+      "data": {
+        "source": "Figma copy 1419:352",
+        "complete": true
+      },
+      "todo": [],
+      "notes": "Cards = HTML grid; connectors = SVG overlay measured from the cards. Stacks to one column under 900px chart width. Traffic squares flow on backend1 (TUNE.trafficFlow)."
     },
     {
-      "n": "02", "slug": "eight-runs", "name": "INFRA-4236: 8 runs per model",
-      "figma": "1419:564", "figmaParent": "block · how-the-models-did 1419:435",
-      "width": "wide", "owner": "BH", "status": "layout-done",
-      "interactions": ["hover tooltip per cluster"],
-      "data": { "source": "handoff §8 eight runs", "complete": true },
+      "n": "02",
+      "slug": "eight-runs",
+      "name": "INFRA-4236: 8 runs per model",
+      "figma": "1419:564",
+      "figmaParent": "block · how-the-models-did 1419:435",
+      "width": "wide",
+      "owner": "BH",
+      "status": "layout-done",
+      "interactions": [
+        "hover tooltip per cluster"
+      ],
+      "data": {
+        "source": "handoff §8 eight runs",
+        "complete": true
+      },
       "notes": "Plot spans full 1360. Clusters are `cluster · <model> · <outcome>`; halo = 30% tint fill with padding. Outcome lines = threshold markers.",
-      "openQuestions": ["Other models: 34/272 vs 35/280 (§9.1)"]
+      "openQuestions": [
+        "Other models: 34/272 vs 35/280 (§9.1)"
+      ]
     },
     {
-      "n": "—", "slug": "video-walkthrough-infra-4236", "name": "Video player (not a chart)",
-      "figma": "1419:737", "width": "full", "owner": "BH", "status": "layout-done", "isChart": false,
+      "n": "—",
+      "slug": "video-walkthrough-infra-4236",
+      "name": "Video player (not a chart)",
+      "figma": "1419:737",
+      "width": "full",
+      "owner": "BH",
+      "status": "layout-done",
+      "isChart": false,
       "notes": "Player 1360 with 80px textured side panels. Video blacks still raw."
     },
     {
-      "n": "03", "slug": "leaderboard", "name": "How agents score on 41 live tasks",
-      "figma": "1419:852", "figmaParent": "block · introducing-peb 1419:765",
-      "width": "wide", "owner": "BH", "status": "colors-done",
-      "interactions": ["tabs: pass@8 / pass@4 / pass@1 / pass^8 / Mean / False green / Critical failures"],
-      "data": { "source": "client results sheet", "complete": false, "missing": "all metrics for all models; only pass@8 top 10 captured" },
-      "openQuestions": ["pass@1 wording (§9.1)", "pass@8 15.8% and 10.8% aren't k/41 – different task denominators?"]
+      "n": "03",
+      "slug": "leaderboard",
+      "name": "How agents score on 41 live tasks",
+      "figma": "1419:852",
+      "figmaParent": "block · introducing-peb 1419:765",
+      "width": "wide",
+      "owner": "BH",
+      "status": "colors-done",
+      "interactions": [
+        "tabs: pass@8 / pass@4 / pass@1 / pass^8 / Mean / False green / Critical failures"
+      ],
+      "data": {
+        "source": "client results sheet",
+        "complete": false,
+        "missing": "all metrics for all models; only pass@8 top 10 captured"
+      },
+      "openQuestions": [
+        "pass@1 wording (§9.1)",
+        "pass@8 15.8% and 10.8% aren't k/41 – different task denominators?"
+      ]
     },
     {
-      "n": "04", "slug": "five-realities", "name": "Arc diagram + Stage x/6 card",
-      "figma": "1419:1080", "width": "full", "owner": "BH", "status": "layout-done",
-      "interactions": ["step through 6 stages"],
-      "data": { "source": "handoff §7", "complete": false, "missing": "stage card copy" },
+      "n": "04",
+      "slug": "five-realities",
+      "name": "Arc diagram + Stage x/6 card",
+      "figma": "1419:1080",
+      "width": "full",
+      "owner": "BH",
+      "status": "layout-done",
+      "interactions": [
+        "step through 6 stages"
+      ],
+      "data": {
+        "source": "handoff §7",
+        "complete": false,
+        "missing": "stage card copy"
+      },
       "notes": "Card ends at 1440, corner squares sit 7px outside. Followed by real-text ul · five-realities (1419:1056).",
-      "openQuestions": ["Lemon #FFF200 vs photon-vivid (§9.5)", "Orbit not requested by client"]
+      "openQuestions": [
+        "Lemon #FFF200 vs photon-vivid (§9.5)",
+        "Orbit not requested by client"
+      ]
     },
     {
-      "n": "05", "slug": "how-it-works", "name": "Agent sees vs Verifier replays",
-      "figma": "1419:1156", "width": "wide", "owner": "BH", "status": "layout-done",
+      "n": "05",
+      "slug": "how-it-works",
+      "name": "Agent sees vs Verifier replays",
+      "figma": "1419:1156",
+      "width": "wide",
+      "owner": "BH",
+      "status": "layout-done",
       "interactions": [],
-      "data": { "source": "handoff §7", "complete": true },
+      "data": {
+        "source": "handoff §7",
+        "complete": true
+      },
       "notes": "Plain steps outlined (Theme, White). Meaning steps solid: green / vector-vivid / red. Connector 'config re-rendered' in vector-vivid."
     },
     {
-      "n": "06", "slug": "results-explorer", "name": "Results table, 39 agents",
-      "figma": "1419:1321", "width": "wide", "owner": "BH", "status": "colors-done",
-      "interactions": ["view tabs (06/06b/06c/06d/06e)", "domain pills All/Data/Infra/SRE/ML/Product", "task set All 41 / Showdown 11 / Remaining 30", "mini-swe toggle", "column sort"],
-      "data": { "source": "client results sheet", "complete": false, "missing": "39 rows × pass@8/4/1, pass^8, mean, $, tasks, per domain/task set" },
-      "openQuestions": ["mini-swe-agent toggle default (§9.7)", "10 vs 11 showdown tasks (§9.1)"]
+      "n": "06",
+      "slug": "results-explorer",
+      "name": "Results table, 39 agents",
+      "figma": "1419:1321",
+      "width": "wide",
+      "owner": "BH",
+      "status": "colors-done",
+      "interactions": [
+        "view tabs (06/06b/06c/06d/06e)",
+        "domain pills All/Data/Infra/SRE/ML/Product",
+        "task set All 41 / Showdown 11 / Remaining 30",
+        "mini-swe toggle",
+        "column sort"
+      ],
+      "data": {
+        "source": "client results sheet",
+        "complete": false,
+        "missing": "39 rows × pass@8/4/1, pass^8, mean, $, tasks, per domain/task set"
+      },
+      "openQuestions": [
+        "mini-swe-agent toggle default (§9.7)",
+        "10 vs 11 showdown tasks (§9.1)"
+      ]
     },
     {
-      "n": "06b", "slug": "results-reliability", "name": "pass@k curves k=1–8",
-      "figma": "1456:158", "chartFrame": "1419:4096", "width": "wide", "owner": "BH", "status": "lines-done",
-      "interactions": ["shares tabs + filters with 06"],
-      "data": { "source": "client results sheet", "complete": false, "missing": "pass@1..8 per model" }
+      "n": "06b",
+      "slug": "results-reliability",
+      "name": "pass@k curves k=1–8",
+      "figma": "1456:158",
+      "chartFrame": "1419:4096",
+      "width": "wide",
+      "owner": "BH",
+      "status": "lines-done",
+      "interactions": [
+        "shares tabs + filters with 06"
+      ],
+      "data": {
+        "source": "client results sheet",
+        "complete": false,
+        "missing": "pass@1..8 per model"
+      }
     },
     {
-      "n": "06c", "slug": "results-per-task", "name": "Heatmap tasks × models",
-      "figma": "1456:159", "chartFrame": "1419:4246", "width": "wide", "owner": "BH", "status": "hover-built",
-      "interactions": ["cell hover ring + dim others 40%", "dark tooltip with swatch"],
-      "data": { "source": "Figma 1419:4295 (Matrix) / sheet", "complete": false, "missing": "matrix values: number = full passes of 8, color = mean score" },
-      "openQuestions": ["risk/fraud-ring-response '–' cells: 0 passes or not run? (§9.4)"]
+      "n": "06c",
+      "slug": "results-per-task",
+      "name": "Heatmap tasks × models",
+      "figma": "1456:159",
+      "chartFrame": "1419:4246",
+      "width": "wide",
+      "owner": "BH",
+      "status": "hover-built",
+      "interactions": [
+        "cell hover ring + dim others 40%",
+        "dark tooltip with swatch"
+      ],
+      "data": {
+        "source": "Figma 1419:4295 (Matrix) / sheet",
+        "complete": false,
+        "missing": "matrix values: number = full passes of 8, color = mean score"
+      },
+      "openQuestions": [
+        "risk/fraud-ring-response '–' cells: 0 passes or not run? (§9.4)"
+      ]
     },
     {
-      "n": "06d", "slug": "results-cost", "name": "Cost per run vs mean score",
-      "figma": "1456:160", "chartFrame": "1419:4726", "width": "wide", "owner": "BH", "status": "verified",
-      "interactions": ["point hover", "table sort"],
-      "data": { "source": "handoff §8 cost table", "complete": true },
-      "openQuestions": ["GPT-6.2 Sol has no model color (palette lists GPT-6.1 Sol)"]
+      "n": "06d",
+      "slug": "results-cost",
+      "name": "Cost per run vs mean score",
+      "figma": "1456:160",
+      "chartFrame": "1419:4726",
+      "width": "wide",
+      "owner": "BH",
+      "status": "verified",
+      "interactions": [
+        "point hover",
+        "table sort"
+      ],
+      "data": {
+        "source": "handoff §8 cost table",
+        "complete": true
+      },
+      "openQuestions": [
+        "GPT-6.2 Sol has no model color (palette lists GPT-6.1 Sol)"
+      ]
     },
     {
-      "n": "06e", "slug": "results-failure-traps", "name": "Trap-encounter heatmap",
-      "figma": "1456:161", "chartFrame": "1419:5143", "width": "wide", "owner": "BH", "status": "unrequested",
-      "interactions": ["cell hover"],
-      "data": { "source": "Figma 1419:5143", "complete": false, "missing": "matrix values" },
-      "todo": ["Swap one '↑ ALL' header to ^/>"],
-      "openQuestions": ["Keep or cut – not requested by client (§9.7)"]
+      "n": "06e",
+      "slug": "results-failure-traps",
+      "name": "Trap-encounter heatmap",
+      "figma": "1456:161",
+      "chartFrame": "1419:5143",
+      "width": "wide",
+      "owner": "BH",
+      "status": "unrequested",
+      "interactions": [
+        "cell hover"
+      ],
+      "data": {
+        "source": "Figma 1419:5143",
+        "complete": false,
+        "missing": "matrix values"
+      },
+      "todo": [
+        "Swap one '↑ ALL' header to ^/>"
+      ],
+      "openQuestions": [
+        "Keep or cut – not requested by client (§9.7)"
+      ]
     },
     {
-      "n": "07", "slug": "env-traps", "name": "Failure causes by domain",
-      "figma": "1419:2285", "width": "wide", "owner": "BH", "status": "colors-done",
-      "interactions": ["bar hover"],
-      "data": { "source": "handoff §8 failure causes (trajectory audit, 1 Dec)", "complete": true },
-      "todo": ["Headline is Inter (SWAP)", "Delete hidden 'OLD · env traps (hidden)'"],
-      "openQuestions": ["'over 70%' vs 63% (§9.1)", "GPT-5.4 Mini missing from sheet failure categories (§9.2)", "Env legend naming (§9.7)"]
+      "n": "07",
+      "slug": "env-traps",
+      "name": "Failure causes by domain",
+      "figma": "1419:2285",
+      "width": "wide",
+      "owner": "BH",
+      "status": "colors-done",
+      "interactions": [
+        "bar hover"
+      ],
+      "data": {
+        "source": "handoff §8 failure causes (trajectory audit, 1 Dec)",
+        "complete": true
+      },
+      "todo": [
+        "Headline is Inter (SWAP)",
+        "Delete hidden 'OLD · env traps (hidden)'"
+      ],
+      "openQuestions": [
+        "'over 70%' vs 63% (§9.1)",
+        "GPT-5.4 Mini missing from sheet failure categories (§9.2)",
+        "Env legend naming (§9.7)"
+      ]
     },
     {
-      "n": "—", "slug": "definition-cards", "name": "Critical failures / false greens cards",
-      "figma": "1419:2600", "width": "medium", "owner": "BH", "status": "layout-done", "isChart": false,
+      "n": "—",
+      "slug": "definition-cards",
+      "name": "Critical failures / false greens cards",
+      "figma": "1419:2600",
+      "width": "medium",
+      "owner": "BH",
+      "status": "layout-done",
+      "isChart": false,
       "notes": "Build as Webflow content, not an embed. Red / green tag + outline cards, equal height, 40px gap."
     },
     {
-      "n": "08", "slug": "false-greens", "name": "False greens vs critical failures",
-      "figma": "1419:2608", "width": "wide", "owner": "BH", "status": "lines-done",
-      "interactions": ["point/group hover", "table sort"],
-      "data": { "source": "handoff §8 false greens", "complete": true, "notes": "G1–G4 groups need member-level values from the sheet for hover detail" },
-      "todo": ["G-box greys and green tints still raw"]
+      "n": "08",
+      "slug": "false-greens",
+      "name": "False greens vs critical failures",
+      "figma": "1419:2608",
+      "width": "wide",
+      "owner": "BH",
+      "status": "lines-done",
+      "interactions": [
+        "point/group hover",
+        "table sort"
+      ],
+      "data": {
+        "source": "handoff §8 false greens",
+        "complete": true,
+        "notes": "G1–G4 groups need member-level values from the sheet for hover detail"
+      },
+      "todo": [
+        "G-box greys and green tints still raw"
+      ]
     },
     {
-      "n": "09", "slug": "showdown", "name": "Showdown: 11 tasks walkthrough",
-      "figma": "1419:3239", "width": "wide", "owner": "Serge", "status": "in-progress",
-      "data": { "source": "sheet Showdown tab + Serge's artifact", "complete": false },
+      "n": "09",
+      "slug": "showdown",
+      "name": "Showdown: 11 tasks walkthrough",
+      "figma": "1419:3239",
+      "width": "wide",
+      "owner": "Serge",
+      "status": "in-progress",
+      "data": {
+        "source": "sheet Showdown tab + Serge's artifact",
+        "complete": false
+      },
       "notes": "Serge builds this. Scaffold only so it shares tokens + runtime."
     }
   ]

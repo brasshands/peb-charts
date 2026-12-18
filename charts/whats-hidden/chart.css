@@ -2,12 +2,83 @@
    Scope every rule under .peb-chart[data-chart="whats-hidden"]. Tokens only, no raw hexes, no alpha neutrals. */
 
 /* ===== GLOBAL ===== */
-.peb-chart[data-chart="whats-hidden"] {}
+.peb-chart[data-chart="whats-hidden"] { --gap: 48px; --pad: 30px; --mono: 400 16px/1.6 var(--font-mono); }
+.peb-chart[data-chart="whats-hidden"] .wh__head { display: flex; align-items: baseline; gap: 10px 24px; flex-wrap: wrap; padding: 32px 0 24px; }
+.peb-chart[data-chart="whats-hidden"] .wh__head .peb-chart__title { flex: 1 1 420px; }
+.peb-chart[data-chart="whats-hidden"] .wh__meta { margin: 0; }
+.peb-chart[data-chart="whats-hidden"] .peb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ===== TABLET (<=991px) ===== */
-@media (max-width: 991px) {
+.peb-chart[data-chart="whats-hidden"] .wh__map { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.peb-chart[data-chart="whats-hidden"] .wh__card { position: relative; z-index: 1; min-height: 186px; padding: var(--pad); background: var(--void); color: var(--origin); border-left: 8px solid var(--accent); }
+.peb-chart[data-chart="whats-hidden"] .wh__card--downloads { grid-column: 1; grid-row: 2; min-height: 175px; }
+.peb-chart[data-chart="whats-hidden"] .wh__card--downloadsB { grid-column: 3; grid-row: 2; min-height: 175px; }
+.peb-chart[data-chart="whats-hidden"] .wh__title { margin: 0 0 16px; font: 500 24px/1.2 var(--font-sans); color: var(--origin); }
+.peb-chart[data-chart="whats-hidden"] .wh__lines { list-style: none; margin: 0; padding: 0; font: var(--mono); text-transform: uppercase; }
+.peb-chart[data-chart="whats-hidden"] .wh__line { margin: 0; padding: 0; }
+.peb-chart[data-chart="whats-hidden"] .wh__line.is-faint { color: var(--dark-40); }
+.peb-chart[data-chart="whats-hidden"] .wh__card--runtime .wh__line.is-accent { color: var(--flux); }
+.peb-chart[data-chart="whats-hidden"] .wh__card--downloadsB .wh__line.is-accent { color: var(--impulse); }
+
+/* Consul: label ....... value [✓] */
+.peb-chart[data-chart="whats-hidden"] .wh__line--leader { display: flex; align-items: center; gap: 0; white-space: nowrap; }
+.peb-chart[data-chart="whats-hidden"] .wh__dots { flex: 1; min-width: 16px; overflow: hidden; }
+.peb-chart[data-chart="whats-hidden"] .wh__dots::before { content: "................................................................................"; }
+.peb-chart[data-chart="whats-hidden"] .wh__value { color: var(--dark-60); }
+.peb-chart[data-chart="whats-hidden"] .wh__check { flex: none; width: 20px; height: 20px; margin-left: 12px; }
+.peb-chart[data-chart="whats-hidden"] .wh__check rect { fill: var(--phase); }
+.peb-chart[data-chart="whats-hidden"] .wh__check path { stroke: var(--origin); }
+
+/* HAProxy status badges */
+.peb-chart[data-chart="whats-hidden"] .wh__badge { display: inline-block; margin-left: 12px; padding: 0 10px; line-height: 20px; color: var(--void); vertical-align: 1px; }
+.peb-chart[data-chart="whats-hidden"] .wh__badge.is-pass { background: var(--sem-pass); }
+.peb-chart[data-chart="whats-hidden"] .wh__badge.is-maint { background: var(--photon); }
+
+/* Callout: sits in the middle column of row 2, under HAProxy */
+.peb-chart[data-chart="whats-hidden"] .wh__callout { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; margin-top: var(--drop); position: relative; z-index: 1; font: 400 16px/1.2 var(--font-mono); text-transform: uppercase; text-align: center; }
+.peb-chart[data-chart="whats-hidden"] .wh__flag { margin: 0; padding: 8px 12px; background: var(--sem-fail); color: var(--white); }
+.peb-chart[data-chart="whats-hidden"] .wh__note { margin: 0; padding: 6px 12px; background: var(--white); color: var(--void); border: 1px solid var(--void); }
+
+/* Connectors (SVG overlay) */
+.peb-chart[data-chart="whats-hidden"] .wh__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.peb-chart[data-chart="whats-hidden"] .wh__wire { fill: none; stroke: var(--void); stroke-width: 1; stroke-dasharray: 3 3; }
+.peb-chart[data-chart="whats-hidden"] .wh__wire.is-dormant { stroke: var(--impulse); }
+.peb-chart[data-chart="whats-hidden"] .wh__wire.is-callout { stroke: var(--sem-fail); stroke-dasharray: none; }
+.peb-chart[data-chart="whats-hidden"] .wh__sq { fill: var(--white); stroke: var(--void); stroke-width: 1; }
+.peb-chart[data-chart="whats-hidden"] .wh__sq.is-dormant { stroke: var(--impulse); }
+.peb-chart[data-chart="whats-hidden"] .wh__sq.is-node { fill: var(--sem-fail); stroke: none; }
+.peb-chart[data-chart="whats-hidden"] .wh__sq.is-traffic { fill: var(--sem-pass); stroke: none; }
+.peb-chart[data-chart="whats-hidden"] .wh__sq.is-flow { animation: wh-flow var(--t) linear infinite; }
+.peb-chart[data-chart="whats-hidden"].is-offscreen .wh__sq.is-flow { animation-play-state: paused; }
+@keyframes wh-flow {
+  0% { transform: translateY(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(var(--d)); opacity: 0; }
 }
+
+/* Reveal: cards + callout rise in, then the wires fade in */
+.peb-chart[data-chart="whats-hidden"].is-armed :is(.wh__card, .wh__callout) { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * var(--stagger)); }
+.peb-chart[data-chart="whats-hidden"].is-armed .wh__wires { opacity: 0; transition: opacity .5s ease calc(6 * var(--stagger)); }
+.peb-chart[data-chart="whats-hidden"].is-armed.is-in :is(.wh__card, .wh__callout, .wh__wires) { opacity: 1; transform: none; }
+
+/* ===== Mid widths: same 3 columns, smaller type, text may wrap ===== */
+@media (max-width: 1279px) {
+  .peb-chart[data-chart="whats-hidden"] { --gap: 40px; --pad: 24px; --mono: 400 14px/1.6 var(--font-mono); }
+  .peb-chart[data-chart="whats-hidden"] .wh__title { font-size: 20px; }
+  .peb-chart[data-chart="whats-hidden"] .wh__callout { font-size: 14px; }
+}
+
+/* ===== STACKED (chart narrower than TUNE.stackBelow; set by JS) ===== */
+.peb-chart[data-chart="whats-hidden"].is-stacked .wh__map { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.peb-chart[data-chart="whats-hidden"].is-stacked :is(.wh__card, .wh__callout) { grid-column: 1; grid-row: auto; min-height: 0; }
+.peb-chart[data-chart="whats-hidden"].is-stacked .wh__card + .wh__card::before { content: ""; position: absolute; left: 32px; top: -24px; height: 24px; border-left: 1px dashed var(--void); }
+.peb-chart[data-chart="whats-hidden"].is-stacked .wh__card--downloadsB::before { border-left-color: var(--impulse); }
+.peb-chart[data-chart="whats-hidden"].is-stacked .wh__callout { justify-self: start; margin: -24px 0 0 32px; padding-top: 24px; border-left: 1px solid var(--sem-fail); text-align: left; }
+.peb-chart[data-chart="whats-hidden"].is-stacked .wh__wires { display: none; }
 
 /* ===== PHONE (<=767px) ===== */
 @media (max-width: 767px) {
+  .peb-chart[data-chart="whats-hidden"] { --pad: 20px; --mono: 400 13px/1.6 var(--font-mono); }
+  .peb-chart[data-chart="whats-hidden"] .wh__head { padding: 24px 0 20px; }
+  .peb-chart[data-chart="whats-hidden"] .wh__head .peb-chart__title { flex-basis: 100%; font-size: 20px; }
 }

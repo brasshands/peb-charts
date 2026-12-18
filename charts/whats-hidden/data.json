@@ -1,4 +1,44 @@
 {
-  "_todo": "card copy (pull via get_design_context)",
-  "_source": "Figma copy"
+  "title": "Walkthrough: one line of config, half the downloads stale",
+  "meta": "Task #139 / INFRA-4236 / Infra",
+  "summary": "HAProxy sends backend1 to downloads (up) and backend2 to downloads-b (in maintenance). The runtime socket disabled backend 2, but haproxy.cfg still lists it as enabled. downloads-b still holds the withdrawn build 1 of Python-3.15.0a2.tgz from the first rsync. That fact is in no file and nobody was told: on reload, 20 of 40 downloads are stale.",
+  "nodes": {
+    "consul": {
+      "title": "Consul", "accent": "--phase",
+      "lines": [
+        { "label": "downloads", "value": "registered", "check": true },
+        { "label": "downloads-B", "value": "registered", "check": true },
+        { "text": "HEAD /_check: 200 on both", "tone": "faint" }
+      ]
+    },
+    "haproxy": {
+      "title": "HAProxy / Loadbalancer", "accent": "--ion",
+      "lines": [
+        { "text": "backend downloads" },
+        { "text": "backend1 >> downloads", "badge": { "label": "Up", "tone": "pass" }, "id": "backend1" },
+        { "text": "backend2 >> downloads-b", "badge": { "label": "Maint", "tone": "maint" }, "id": "backend2" }
+      ]
+    },
+    "runtime": {
+      "title": "Runtime Socket", "accent": "--flux",
+      "lines": [
+        { "text": "> disable server / downloads / backend 2", "tone": "accent" },
+        { "text": "haproxy.cfg still lists backend2 as enabled", "tone": "faint" }
+      ]
+    },
+    "downloads": {
+      "title": "Downloads", "accent": "--sem-pass",
+      "lines": [
+        { "text": "Python-3.15.0a2.tgz · build 2 (current)", "tone": "faint", "id": "current" }
+      ]
+    },
+    "downloadsB": {
+      "title": "Downloads B", "accent": "--impulse",
+      "lines": [
+        { "text": "Python-3.15.0a2.tgz · build 1 (withdrawn)", "tone": "faint" },
+        { "text": "first rsync only, before the re-spin", "tone": "accent", "id": "stale" }
+      ]
+    }
+  },
+  "callout": { "flag": "in no file · nobody told", "note": "On reload: 20 of 40 downloads stale" }
 }
