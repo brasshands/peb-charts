@@ -4,7 +4,7 @@
 .peb-chart[data-chart="hero-leaderboard"] { background: none; }
 
 
-.peb-hero__card { position: relative; overflow: hidden; background: var(--void); border: 1px solid var(--void);
+.peb-hero__card { position: relative; overflow: hidden; background: var(--void); border: 0;
   padding: 27px 0 26px; color: var(--origin); }
 
 .peb-hero__list { list-style: none; margin: 0; padding: 0; }
