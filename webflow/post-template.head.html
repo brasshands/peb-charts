@@ -24,7 +24,7 @@ fs-toc
 
 /* DARK HERO (CMS switch "Dark Hero" shows .post_dark_flag). Conditional visibility leaves hidden elements in the DOM with
    .w-condition-invisible, so the flag only counts without it. Same flag + :has() pattern as the nav's Dark Top. */
-.s_post:has(.post_dark_flag:not(.w-condition-invisible)) { overflow-x: clip; }
+.s_post:has(.post_dark_flag:not(.w-condition-invisible)) { overflow-x: clip; isolation: isolate; }
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .img_blog_bg { display: none; }
 /* The band: dark (+ optional Hero Background via --post-hero-bg), full viewport width, ending at the bottom of the hero chart card */
 .s_post:has(.post_dark_flag:not(.w-condition-invisible)) .post_hero_chart { position: relative; }
