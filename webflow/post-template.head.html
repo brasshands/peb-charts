@@ -22,8 +22,8 @@ fs-toc
   .post_rt > .w-embed:has(.peb-chart[data-width="full"]) { max-width: 1520px; margin-inline: -80px; }
 }
 
-/* Hero chart posts: read time lines up with the 899 hero card (post_hero_chart is capped + centered in the style panel) */
-.post_grid:has(.post_hero_chart:not(.w-condition-invisible)) .post_meta { width: 100%; max-width: 56.1875rem; justify-self: center; }
+/* Hero chart fills the same 8-column slot as the summary box (overrides the chart's own 899 medium cap) */
+.post_hero_chart .peb-chart { max-width: none; }
 
 /* DARK HERO (CMS switch "Dark Hero" shows .post_dark_flag). Conditional visibility leaves hidden elements in the DOM with
    .w-condition-invisible, so the flag only counts without it. Same flag + :has() pattern as the nav's Dark Top. */
